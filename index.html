@@ -143,6 +143,20 @@
   .ready-item{display:flex;gap:12px;align-items:flex-start;font-size:.95rem;}
   .ready-item svg{flex:none;width:20px;height:20px;margin-top:2px;color:#D9B08F;}
   .disclaimer{margin-top:34px;font-size:.8rem;color:#AEB5A6;max-width:640px;}
+  .disclaimer-light{margin-top:34px;font-size:.8rem;color:var(--text-soft);max-width:760px;}
+
+  /* reconstrucao do zero */
+  .reconstrucao{background:var(--bg-card);}
+  .recon-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px;}
+  @media (max-width:900px){ .recon-grid{grid-template-columns:repeat(2,1fr);} }
+  .recon-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;}
+  .recon-card .num{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:600;color:var(--terracotta);}
+  .recon-card .label{margin-top:8px;font-size:.84rem;color:var(--text-soft);}
+  .recon-list{margin-top:44px;list-style:none;background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden;}
+  .recon-list li{display:flex;justify-content:space-between;gap:16px;padding:15px 22px;border-bottom:1px solid var(--line);font-size:.92rem;}
+  .recon-list li:last-child{border-bottom:none;}
+  .recon-list b{font-weight:600;}
+  .recon-list span{color:var(--text-soft);text-align:right;white-space:nowrap;}
 
   /* localização */
   .loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:40px;align-items:start;}
@@ -324,6 +338,45 @@
       </div>
     </div>
     <p class="disclaimer">Diária, ocupação e retorno são estimativas de planejamento com base em cenários conservador, moderado e otimista, não garantias de rentabilidade. O cronograma e a dimensão de público do Cacau Park são informações públicas de projeto e podem mudar. Consulte sempre fontes oficiais antes de decidir.</p>
+  </div>
+</section>
+
+<section class="reconstrucao">
+  <div class="wrap reveal">
+    <div class="eyebrow">Comparação com construir do zero</div>
+    <h2 class="sec-title">Comprar pronta sai mais barato do que construir — com números, não achismo</h2>
+    <p class="sec-lede">Fizemos a conta de comprar um terreno equivalente nesta região, construir no mesmo padrão construtivo e mobiliar do zero. Mesmo no cenário mais conservador, sai mais caro do que comprar esta casa pronta hoje.</p>
+
+    <div class="recon-grid">
+      <div class="recon-card">
+        <div class="num">R$ 1,50 mi</div>
+        <div class="label">Custo estimado de reconstruir do zero, cenário médio de terreno</div>
+      </div>
+      <div class="recon-card">
+        <div class="num">+27%</div>
+        <div class="label">Mais caro que o preço pedido desta casa pronta, só em custos diretos</div>
+      </div>
+      <div class="recon-card">
+        <div class="num">+39%</div>
+        <div class="label">Incluindo o custo de oportunidade do capital parado durante os ~16 meses de obra</div>
+      </div>
+      <div class="recon-card">
+        <div class="num">+20% a +46%</div>
+        <div class="label">Faixa completa, do cenário mais conservador ao mais caro de terreno</div>
+      </div>
+    </div>
+
+    <ul class="recon-list">
+      <li><b>Terreno equivalente (210 m²)</b><span>R$ 241 mil – R$ 334 mil</span></li>
+      <li><b>Construção (CUB-SP, padrão Alto, 233,99 m²)</b><span>R$ 764 mil</span></li>
+      <li><b>Projetos (arquitetura + complementares) com aprovação</b><span>R$ 47 mil</span></li>
+      <li><b>Piscina de alvenaria, acabamento premium</b><span>R$ 60 mil – R$ 120 mil</span></li>
+      <li><b>Mobília, eletrodomésticos e decoração</b><span>R$ 300 mil</span></li>
+      <li><b>ITBI + averbação da construção</b><span>R$ 8 mil – R$ 11 mil</span></li>
+      <li><b>Custo de oportunidade do capital (Selic, ~16 meses de obra)</b><span>R$ 129 mil – R$ 152 mil</span></li>
+    </ul>
+
+    <p class="disclaimer-light">Metodologia: construção pelo CUB-SP oficial (Sinduscon-SP, padrão Alto, sem desoneração); terreno estimado a partir de comparáveis de condomínios fechados em Itu/SP, já que não há terrenos à venda no próprio bairro — pode não refletir o valor exato de um terreno de rua aberta; projetos conforme estimativa de mercado (RKC Projetos); ITBI conforme Prefeitura de Itu; averbação conforme tabela de emolumentos do Estado de SP (Lei 11.331/2002); custo de oportunidade do capital calculado com a Selic vigente (Copom, dez/2026) sobre um ciclo estimado de 16 meses. Ainda ficam de fora desta conta a taxa de Habite-se da Prefeitura e eventual INSS sobre a obra, por falta de fonte oficial confirmada — ou seja, a diferença real tende a ser ainda maior. Valores de planejamento, não uma cotação de obra; consulte profissionais antes de decidir.</p>
   </div>
 </section>
 
