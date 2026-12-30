@@ -134,6 +134,8 @@
   .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px;}
   @media (max-width:900px){ .stat-grid{grid-template-columns:repeat(2,1fr);} }
   .stat-grid-2{grid-template-columns:repeat(2,1fr);max-width:560px;}
+  .stat-grid-3{grid-template-columns:repeat(3,1fr);max-width:900px;}
+  @media (max-width:900px){ .stat-grid-3{grid-template-columns:1fr;} }
   .cta-inline{color:#D9B08F;font-weight:600;}
   .stat-card{background:rgba(247,245,240,.07);border:1px solid rgba(247,245,240,.18);border-radius:var(--radius);padding:24px 20px;}
   .stat-card .num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;}
@@ -306,17 +308,21 @@
 <section class="investimento" id="investimento">
   <div class="wrap">
     <div class="eyebrow">Tese de investimento</div>
-    <h2 class="sec-title">O mesmo endereço, duas formas de aproveitar</h2>
-    <p class="sec-lede">A casa está a cerca de 25 minutos do Cacau Park, novo parque temático da Cacau Show em construção em Itu — motivo direto de procura por hospedagem de curta temporada na região nos próximos anos.</p>
+    <h2 class="sec-title">Renda real primeiro, upside depois</h2>
+    <p class="sec-lede">Comparáveis reais de aluguel tradicional (12+ meses) em condomínios fechados de Itu, no mesmo perfil deste imóvel, apontam um retorno de <strong>4,7% a 6,6% ao ano</strong> — hoje, sem depender de ocupação de temporada nem da inauguração do Cacau Park. Quem preferir, pode operar por temporada (Airbnb) depois, como upside opcional.</p>
 
-    <div class="stat-grid stat-grid-2">
+    <div class="stat-grid stat-grid-3">
+      <div class="stat-card">
+        <div class="num">4,7%–6,6% a.a.</div>
+        <div class="label">Yield bruto estimado com aluguel tradicional — dado real de mercado, não projeção</div>
+      </div>
       <div class="stat-card">
         <div class="num">R$ 54–205 mil</div>
-        <div class="label">Retorno bruto anual estimado, do cenário conservador ao otimista</div>
+        <div class="label">Upside opcional: retorno bruto anual estimado operando por temporada (Airbnb)</div>
       </div>
       <div class="stat-card">
         <div class="num">Dez/2027</div>
-        <div class="label">Inauguração prevista do Cacau Park — potencial de valorização da região</div>
+        <div class="label">Inauguração prevista do Cacau Park — reforça o upside do Airbnb, não é pré-requisito do retorno tradicional</div>
       </div>
     </div>
 
@@ -331,8 +337,8 @@
         <div class="ready-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h18M3 6h18M3 18h18"/></svg><span>Rua sem saída — privacidade e segurança</span></div>
       </div>
     </div>
-    <p class="disclaimer">Retorno é estimativa de planejamento com base em cenários conservador, moderado e otimista, não garantia de rentabilidade. O cronograma do Cacau Park é informação pública de projeto e pode mudar.</p>
-    <p class="disclaimer">Quer ver o cenário completo — diária, ocupação e metodologia, cenário a cenário? <a class="cta-inline" href="#contato">Peça o book completo ↓</a></p>
+    <p class="disclaimer">Yield de aluguel tradicional baseado em comparáveis reais de mercado (imovelweb.com.br, dez/2026); retorno de Airbnb é estimativa de planejamento com base em cenários conservador, moderado e otimista — nenhum dos dois é garantia de rentabilidade. O cronograma do Cacau Park é informação pública de projeto e pode mudar.</p>
+    <p class="disclaimer">Quer ver os comparáveis de aluguel, a simulação de financiamento e os cenários de Airbnb, item a item? <a class="cta-inline" href="#contato">Peça o book completo ↓</a></p>
   </div>
 </section>
 
@@ -398,6 +404,27 @@
       </li>
     </ul>
   </div>
+</section>
+
+<section class="bairro wrap reveal">
+  <div class="eyebrow">Vida de bairro</div>
+  <h2 class="sec-title">Infraestrutura de verdade, pertinho de casa</h2>
+  <p class="sec-lede">Jardim Paulista II não é só paisagem: tem supermercado completo a pé, e escola e padaria bem avaliadas a poucos minutos de carro.</p>
+  <ul class="dist-list" style="margin-top:32px;max-width:720px;">
+    <li>
+      <div><div class="dist-place">União Supermercados Itu 14</div><div class="dist-sub">4,4★ (1.905 avaliações) — a pé, 750 m</div></div>
+      <div class="dist-time">~11 min</div>
+    </li>
+    <li>
+      <div><div class="dist-place">Panificadora Delícias da Vovó</div><div class="dist-sub">4,7★ (1.976 avaliações) — confeitaria e casa de pães, de carro</div></div>
+      <div class="dist-time">~10 min</div>
+    </li>
+    <li>
+      <div><div class="dist-place">Escola particular (Colégio Sistema / Elite Rede de Ensino)</div><div class="dist-sub">De carro — há também opções públicas na mesma região</div></div>
+      <div class="dist-time">~9 min</div>
+    </li>
+  </ul>
+  <p class="disclaimer-light">Distâncias reais calculadas a partir do imóvel (Google Maps, dez/2026), de carro em condições normais de trânsito — exceto o supermercado, que fica a distância de caminhada.</p>
 </section>
 
 <section class="memorial" style="background:var(--bg-card);">
