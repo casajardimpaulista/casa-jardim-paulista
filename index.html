@@ -162,6 +162,11 @@
   .recon-list li:last-child{border-bottom:none;}
   .recon-list b{font-weight:600;}
   .recon-list span{color:var(--text-soft);text-align:right;white-space:nowrap;}
+  .recon-question{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:40px 36px;margin-top:40px;max-width:760px;}
+  .recon-question p{font-family:'Cormorant Garamond',serif;font-size:1.5rem;line-height:1.5;color:var(--text);}
+  .recon-question .recon-support{font-family:'Plus Jakarta Sans',sans-serif;font-size:.92rem;line-height:1.6;color:var(--text-soft);margin-top:18px;}
+  .recon-highlight{color:var(--terracotta);font-weight:600;}
+  @media (max-width:720px){ .recon-question{padding:28px 24px;} .recon-question p{font-size:1.25rem;} }
 
   /* localização */
   .loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:40px;align-items:start;}
@@ -192,6 +197,10 @@
   .final-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;}
   @media (max-width:860px){ .final-grid{grid-template-columns:1fr;} }
   .final-left p{color:var(--text-soft);margin-top:16px;}
+  .price-reveal-btn{padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:transparent;font-family:'Plus Jakarta Sans',sans-serif;font-size:.88rem;font-weight:600;color:var(--text);cursor:pointer;transition:border-color .2s ease,color .2s ease;}
+  .price-reveal-btn:hover{border-color:var(--terracotta);color:var(--terracotta);}
+  .price-reveal-value{display:inline-block;opacity:0;transition:opacity .5s ease;color:var(--text-soft);}
+  .price-reveal-value.in{opacity:1;}
   .form-card{background:#fff;border-radius:var(--radius);padding:30px;box-shadow:0 18px 40px rgba(30,30,20,.08);}
   .form-card label{display:block;font-size:.82rem;font-weight:600;margin-bottom:6px;margin-top:16px;}
   .form-card label:first-child{margin-top:0;}
@@ -346,18 +355,12 @@
 <section class="reconstrucao">
   <div class="wrap reveal">
     <div class="eyebrow">Comparação com construir do zero</div>
-    <h2 class="sec-title">Comprar pronta sai mais barato do que construir — com números, não achismo</h2>
-    <p class="sec-lede">Fizemos a conta de comprar um terreno equivalente nesta região, construir no mesmo padrão construtivo e mobiliar do zero. Mesmo no cenário mais conservador, sai mais caro do que comprar esta casa pronta hoje.</p>
+    <h2 class="sec-title">Antes de comparar preços, uma pergunta simples</h2>
+    <p class="sec-lede">Fizemos a conta de comprar um terreno equivalente nesta região, construir no mesmo padrão construtivo e mobiliar do zero — com fontes oficiais, sem achismo.</p>
 
-    <div class="recon-grid recon-grid-2">
-      <div class="recon-card">
-        <div class="num">R$ 1,55 mi</div>
-        <div class="label">Custo estimado de reconstruir esta casa do zero hoje — terreno, construção, projetos e mobília</div>
-      </div>
-      <div class="recon-card">
-        <div class="num">+25% a +51%</div>
-        <div class="label">Mais caro do que comprar esta casa pronta, dependendo de como se conta o tempo parado da obra</div>
-      </div>
+    <div class="recon-question">
+      <p>Você sabia que, para construir uma casa neste padrão hoje — mesmo terreno, mesma metragem, mesmo nível de acabamento, mas sem contar decoração, planejados e mobília — você gastaria cerca de <span class="recon-highlight">R$ 1,55 milhão</span>?</p>
+      <p class="recon-support">E isso no cenário médio de terreno da região. No cenário mais caro, passa de R$ 1,6 milhão — sem contar o tempo parado da obra, nem o Habite-se.</p>
     </div>
 
     <p class="disclaimer-light">Conta baseada em fontes oficiais para cada premissa — CUB-SP (Sinduscon-SP), Prefeitura de Itu, Selic (Copom) e tabela de emolumentos do Estado de SP — sem números inventados. <a class="cta-inline" style="color:var(--terracotta);" href="#contato">Peça a conta completa, item por item ↓</a></p>
@@ -441,7 +444,10 @@
       <div class="eyebrow">Próximo passo</div>
       <h2 class="sec-title">Receba o book completo da casa</h2>
       <p>Enviamos as fotos em alta resolução, a ficha técnica completa e os cenários de rentabilidade estimada direto no seu WhatsApp. Sem compromisso.</p>
-      <p>Preço de venda: <strong>R$ 1.180.000</strong> — porteira fechada.</p>
+      <p class="price-reveal">
+        <button type="button" class="price-reveal-btn" id="price-reveal-btn">Ver o preço de venda</button>
+        <span class="price-reveal-value" id="price-reveal-value" hidden>Preço de venda: <strong>R$ 1.180.000</strong> — porteira fechada.</span>
+      </p>
     </div>
     <div class="form-card">
       <label for="f-nome">Nome</label>
@@ -492,6 +498,16 @@
     entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); } });
   },{threshold:.15});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  const priceBtn = document.getElementById('price-reveal-btn');
+  if(priceBtn){
+    priceBtn.addEventListener('click', ()=>{
+      const val = document.getElementById('price-reveal-value');
+      priceBtn.style.display = 'none';
+      val.hidden = false;
+      requestAnimationFrame(()=>{ val.classList.add('in'); });
+    });
+  }
 </script>
 
 </body>
