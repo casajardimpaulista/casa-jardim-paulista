@@ -199,10 +199,10 @@
   .final-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;}
   @media (max-width:860px){ .final-grid{grid-template-columns:1fr;} }
   .final-left p{color:var(--text-soft);margin-top:16px;}
-  .price-reveal-btn{padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:transparent;font-family:'Plus Jakarta Sans',sans-serif;font-size:.88rem;font-weight:600;color:var(--text);cursor:pointer;transition:border-color .2s ease,color .2s ease;}
-  .price-reveal-btn:hover{border-color:var(--terracotta);color:var(--terracotta);}
-  .price-reveal-value{display:inline-block;opacity:0;transition:opacity .5s ease;color:var(--text-soft);}
-  .price-reveal-value.in{opacity:1;}
+  .price-reveal{color:var(--text-soft);font-size:.95rem;}
+  .price-reveal strong{color:var(--text);}
+  .preco-pedido{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);font-size:1.05rem;color:var(--text-soft);}
+  .preco-pedido strong{color:var(--terracotta);font-family:'Cormorant Garamond',serif;font-size:1.3rem;}
   .form-card{background:#fff;border-radius:var(--radius);padding:30px;box-shadow:0 18px 40px rgba(30,30,20,.08);}
   .form-card label{display:block;font-size:.82rem;font-weight:600;margin-bottom:6px;margin-top:16px;}
   .form-card label:first-child{margin-top:0;}
@@ -314,6 +314,7 @@
       </table>
       <div class="ficha-img"><img src="images/suite-1.jpg" alt="Suíte"></div>
     </div>
+    <p class="preco-pedido">Preço pedido: <strong>R$ 1.180.000</strong> — porteira fechada (mobiliada e decorada).</p>
   </div>
 </section>
 
@@ -329,8 +330,8 @@
         <div class="label">Quanto o aluguel tradicional rende por ano, em cima do preço pedido — dado real de mercado, não projeção</div>
       </div>
       <div class="stat-card">
-        <div class="num">R$ 54–205 mil</div>
-        <div class="label">Ganho extra opcional: retorno bruto anual estimado operando por temporada (Airbnb)</div>
+        <div class="num">~R$ 77 mil</div>
+        <div class="label">Ganho extra opcional: retorno líquido estimado por ano no cenário moderado de Airbnb — o otimista (pós-Cacau Park) é upside de prazo mais longo, detalhado no book</div>
       </div>
       <div class="stat-card">
         <div class="num">Dez/2027</div>
@@ -457,10 +458,7 @@
       <div class="eyebrow">Próximo passo</div>
       <h2 class="sec-title">Receba o book completo da casa</h2>
       <p>Enviamos as fotos em alta resolução, a ficha técnica completa e os cenários de rentabilidade estimada direto no seu WhatsApp. Sem compromisso.</p>
-      <p class="price-reveal">
-        <button type="button" class="price-reveal-btn" id="price-reveal-btn">Ver o preço de venda</button>
-        <span class="price-reveal-value" id="price-reveal-value" hidden>Preço de venda: <strong>R$ 1.180.000</strong> — porteira fechada.</span>
-      </p>
+      <p class="price-reveal">Preço de venda: <strong>R$ 1.180.000</strong> — porteira fechada.</p>
     </div>
     <div class="form-card">
       <label for="f-nome">Nome</label>
@@ -512,15 +510,6 @@
   },{threshold:.15});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
-  const priceBtn = document.getElementById('price-reveal-btn');
-  if(priceBtn){
-    priceBtn.addEventListener('click', ()=>{
-      const val = document.getElementById('price-reveal-value');
-      priceBtn.style.display = 'none';
-      val.hidden = false;
-      requestAnimationFrame(()=>{ val.classList.add('in'); });
-    });
-  }
 </script>
 
 </body>
