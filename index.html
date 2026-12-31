@@ -489,6 +489,40 @@
 </a>
 
 <script>
+  function origemLabel(){
+    const params = new URLSearchParams(window.location.search);
+    const origem = params.get('origem');
+    if(!origem) return '';
+    const mapa = {
+      instagram: 'Instagram',
+      facebook: 'Facebook',
+      whatsapp: 'WhatsApp (encaminhado)',
+      portal: 'Portal de imóveis (OLX/Viva Real/ZAP)',
+      youtube: 'YouTube',
+      qrcode: 'Placa/QR code',
+      boca: 'Indicação/boca a boca',
+      grupo: 'Grupo de Facebook/WhatsApp',
+      temporada: 'Post para operador de temporada/Airbnb',
+      vizinhanca: 'Post upgrade local (já mora em Itu)'
+    };
+    const nome = mapa[origem] || origem;
+    return ' [Origem: ' + nome + ']';
+  }
+
+  function aplicarOrigemNosLinks(){
+    const sufixo = origemLabel();
+    if(!sufixo) return;
+    document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>{
+      try{
+        const url = new URL(a.getAttribute('href'));
+        const texto = url.searchParams.get('text') || '';
+        url.searchParams.set('text', texto + sufixo);
+        a.setAttribute('href', url.toString());
+      }catch(e){}
+    });
+  }
+  aplicarOrigemNosLinks();
+
   document.querySelectorAll('.tab-btn').forEach(btn=>{
     btn.addEventListener('click',()=>{
       document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
@@ -502,7 +536,7 @@
     const nome = document.getElementById('f-nome').value.trim() || 'sem nome informado';
     const whats = document.getElementById('f-whats').value.trim() || 'não informado';
     const perfil = document.getElementById('f-perfil').value;
-    const texto = `Olá! Meu nome é ${nome} (WhatsApp: ${whats}). Tenho interesse em: ${perfil}. Gostaria de receber o book completo da casa do Jardim Paulista II.`;
+    const texto = `Olá! Meu nome é ${nome} (WhatsApp: ${whats}). Tenho interesse em: ${perfil}. Gostaria de receber o book completo da casa do Jardim Paulista II.` + origemLabel();
     window.open('https://wa.me/5511987697171?text=' + encodeURIComponent(texto), '_blank');
   }
 
